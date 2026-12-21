@@ -18,8 +18,8 @@ app.get('/', (_req, res) => {
 app.get('/api/health', async (_req, res) => {
   try {
     const pool = require('./config/db');
-    const [rows] = await pool.query('SELECT NOW() AS currentTime');
-    return res.json({ status: 'OK', database: 'MySQL Connected', time: rows[0].currentTime });
+    const { rows } = await pool.query('SELECT NOW() AS "currentTime"');
+    return res.json({ status: 'OK', database: 'PostgreSQL Connected', time: rows[0].currentTime });
   } catch (error) {
     console.error('Health check error:', error);
     return res.status(500).json({ status: 'Error', message: 'Database connection failed.' });

@@ -1,6 +1,6 @@
 # HireHub Backend API
 
-REST API for the HireHub Job Portal, built with Node.js, Express and MySQL (XAMPP).
+REST API for the HireHub Job Portal, built with Node.js, Express and PostgreSQL.
 
 ## Features
 
@@ -10,22 +10,21 @@ REST API for the HireHub Job Portal, built with Node.js, Express and MySQL (XAMP
 - Public job listing, search and pagination
 - Job applications with resume upload to local disk
 - Employer application listing, status filtering and status updates
-- MySQL persistence
+- PostgreSQL persistence (`pg`)
 - Jest + Supertest endpoint tests
 
 ## Requirements
 
-- Node.js 18+
-- XAMPP with MySQL running
-- phpMyAdmin (included with XAMPP)
+- Node.js 20+
+- PostgreSQL 14+ running locally
 
 ## Setup
 
-1. Start **MySQL** from XAMPP Control Panel.
-2. Open `http://localhost/phpmyadmin`.
-3. Import `schema.sql` (it creates the `hirehub_db` database and tables).
-4. In this backend folder, copy `.env.example` to `.env`.
-5. Update `.env` if your MySQL host, username or password differs. Keep `.env` private and do not commit it.
+1. Create the database: `createdb -U postgres hirehub_db` (or use pgAdmin).
+2. Load the tables from this folder: `psql -U postgres -d hirehub_db -f schema.sql` (or run `schema.sql` in the pgAdmin Query Tool).
+3. Copy `.env.example` to `.env`.
+4. Set `DB_PASSWORD` and `JWT_SECRET`, and adjust `DB_HOST`, `DB_PORT`, `DB_USER` or `DB_NAME` if your setup differs.
+5. Keep `.env` private and do not commit it.
 6. Install dependencies:
 
    ```bash
@@ -38,7 +37,7 @@ REST API for the HireHub Job Portal, built with Node.js, Express and MySQL (XAMP
    npm run dev
    ```
 
-8. Check `http://localhost:5000/api/health`. Expected response includes `"status":"OK"` and `"database":"MySQL Connected"`.
+8. Check `http://localhost:5000/api/health`. Expected response includes `"status":"OK"` and `"database":"PostgreSQL Connected"`.
 
 ## API endpoints
 
@@ -96,7 +95,15 @@ Run:
 npm test
 ```
 
-The test suite covers the root API endpoint and paginated job listing endpoint. The database is mocked for these automated endpoint tests; run the health endpoint separately to verify the live MySQL connection.
+These tests mock the database and cover the root, health, job listing and invalid-ID behaviour.
+
+To test against a real PostgreSQL server (using the settings in `.env`):
+
+```bash
+npm run test:integration
+```
+
+This covers registration, login, jobs, search, pagination, resume upload and application review. It works in a temporary schema that is dropped afterwards, so the database user needs permission to create schemas.
 
 ## Security notes
 
