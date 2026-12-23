@@ -1,0 +1,8 @@
+export const jobs = [
+  { id: 1, title: 'Frontend Developer', company: 'PixelCraft', location: 'Bengaluru · Hybrid', type: 'Full-time', salary: '₹6–9 LPA', category: 'Engineering', initials: 'P', tone: 'violet', posted: '2 days ago', description: 'Build thoughtful, accessible interfaces with a collaborative product team.' },
+  { id: 2, title: 'Product Designer', company: 'Northstar Labs', location: 'Remote · India', type: 'Full-time', salary: '₹8–12 LPA', category: 'Design', initials: 'N', tone: 'orange', posted: '1 day ago', description: 'Turn complex problems into simple, delightful product experiences.' },
+  { id: 3, title: 'Backend Developer', company: 'CloudNine', location: 'Chennai · On-site', type: 'Full-time', salary: '₹7–10 LPA', category: 'Engineering', initials: 'C', tone: 'blue', posted: '3 days ago', description: 'Create reliable APIs and services that power customer-facing products.' },
+  { id: 4, title: 'People Operations Associate', company: 'BrightPath', location: 'Hyderabad · Hybrid', type: 'Full-time', salary: '₹4–6 LPA', category: 'People', initials: 'B', tone: 'green', posted: '4 days ago', description: 'Help create a welcoming and effective employee experience.' },
+  { id: 5, title: 'Data Analyst Intern', company: 'Mosaic AI', location: 'Remote · India', type: 'Internship', salary: '₹20k–30k / month', category: 'Data', initials: 'M', tone: 'pink', posted: 'Today', description: 'Explore product data and communicate insights that guide decisions.' },
+  { id: 6, title: 'QA Engineer', company: 'Orbit Systems', location: 'Pune · Hybrid', type: 'Full-time', salary: '₹5–8 LPA', category: 'Engineering', initials: 'O', tone: 'teal', posted: '5 days ago', description: 'Help ship dependable software through thoughtful testing.' },
+]
